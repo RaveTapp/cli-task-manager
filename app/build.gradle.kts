@@ -27,6 +27,9 @@ dependencies {
     implementation("com.fasterxml.jackson.core:jackson-core:2.21.0")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.0")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.0")
+
+    implementation("info.picocli:picocli:4.7.5")
+    annotationProcessor("info.picocli:picocli-codegen:4.7.5")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
