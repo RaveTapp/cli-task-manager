@@ -1,13 +1,17 @@
 package org.example;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
+
 import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
+@JsonDeserialize(builder = Task.Builder.class)
 public class Task {
 
-    private final UUID id = UUID.randomUUID();
+    private final UUID id;
     private final String title;
     private final String description;
     private Status status;
@@ -15,6 +19,7 @@ public class Task {
     private final Instant dueDate;
 
     private Task(Builder builder) {
+        this.id = builder.id != null ? builder.id : UUID.randomUUID();
         this.title = Objects.requireNonNull(builder.title, "title must not be null");
         this.description = builder.description;
         this.status = builder.status != null ? builder.status : Status.TODO;
@@ -22,13 +27,20 @@ public class Task {
         this.dueDate = builder.dueDate;
     }
 
+    @JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
 
+        private UUID id;
         private String title = "Task";
         private String description;
         private Status status;
         private Instant createdAt;
         private Instant dueDate;
+
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
 
         public Builder title(String title) {
             this.title = title;
@@ -94,6 +106,19 @@ public class Task {
 
     public void markDone() {
         this.status = Status.DONE;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Task task = (Task) o;
+        return id.equals(task.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
 }

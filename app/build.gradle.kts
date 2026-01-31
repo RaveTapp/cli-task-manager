@@ -26,6 +26,7 @@ dependencies {
 
     implementation("com.fasterxml.jackson.core:jackson-core:2.21.0")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.0")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.0")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
