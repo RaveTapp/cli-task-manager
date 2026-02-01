@@ -21,9 +21,6 @@ public class TaskAddCommand implements Runnable {
     @Option(names = {"--desc"}, description = "Task description")
     private String description;
 
-    @Option(names = {"-s", "--status"}, description = "Task status")
-    private String status;
-
     private final TaskRepository taskRepository;
 
     public TaskAddCommand(TaskRepository taskRepository) {
