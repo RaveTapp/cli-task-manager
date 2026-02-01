@@ -43,7 +43,8 @@ public class Task {
         }
 
         public Builder title(String title) {
-            this.title = title;
+            if(title != null && ! title.isBlank())
+                this.title = Objects.requireNonNull(title, "title must not be null");
             return this;
         }
 
